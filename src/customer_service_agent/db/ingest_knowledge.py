@@ -2,7 +2,11 @@
 """
 知识库真实向量入库脚本（离线执行，不走服务启动流程）。
 用法：
+<<<<<<< HEAD
     uv run python -m customer_service_agent.db.ingest_knowledge
+=======
+    uv run python -m src.customer_service_agent.db.ingest_knowledge
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 """
 import asyncio
 from sqlalchemy import select
@@ -57,6 +61,7 @@ KNOWLEDGE_RAW = [
 ]
 
 
+<<<<<<< HEAD
 async def ingest_knowledge():
     """逐条生成真实 embedding，并更新/插入知识文档。"""
     async_session_factory = session.async_session_factory
@@ -65,12 +70,32 @@ async def ingest_knowledge():
 
     async with async_session_factory() as db:
         for item in KNOWLEDGE_RAW:
+=======
+async def ingest_knowledge(tenant_id: str = "tenant_001"):
+    """逐条生成真实 embedding 并入库，按 title 去重。"""
+    async_session_factory = session.async_session_factory
+    if async_session_factory is None:
+        raise RuntimeError("必须先调用 init_db_engine 初始化引擎！")
+    
+    async with async_session_factory() as db:
+        for item in KNOWLEDGE_RAW:
+            # 1. 去重：标题已存在则跳过
+            exist = await db.execute(
+                select(KnowledgeDoc).where(KnowledgeDoc.title == item["title"])
+            )
+            if exist.scalar_one_or_none():
+                print(f"⏭️  已存在，跳过：{item['title']}")
+                continue
+
+            # 2. 调用百炼 Embedding 生成真实向量
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
             try:
                 vector = await rag_service.embeddings.aembed_query(item["content"])
             except Exception as e:
                 print(f"❌ Embedding 失败（{item['title']}）：{e}")
                 continue
 
+<<<<<<< HEAD
             exist = await db.execute(
                 select(KnowledgeDoc).where(KnowledgeDoc.title == item["title"])
             )
@@ -90,6 +115,17 @@ async def ingest_knowledge():
                 document.content = item["content"]
                 document.embedding = vector
                 print(f"🔄 已更新：{item['title']}")
+=======
+            # 3. 写入数据库
+            db.add(KnowledgeDoc(
+                tenant_id=tenant_id,
+                category=item["category"],
+                title=item["title"],
+                content=item["content"],
+                embedding=vector,
+            ))
+            print(f"✅ 已入库：{item['title']}")
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 
         await db.commit()
         print("🎉 知识库真实向量导入完成！")
@@ -97,11 +133,19 @@ async def ingest_knowledge():
 
 async def main():
     from .session import init_db_engine, create_tables_and_extension
+<<<<<<< HEAD
 
+=======
+    # 初始化引擎 + 建表（幂等，重复执行不报错）
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
     init_db_engine(settings.DATABASE_URL)
     await create_tables_and_extension()
     await ingest_knowledge()
 
 
 if __name__ == "__main__":
+<<<<<<< HEAD
     asyncio.run(main())
+=======
+    asyncio.run(main())
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9

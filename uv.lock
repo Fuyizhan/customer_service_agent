@@ -3,12 +3,20 @@ revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+<<<<<<< HEAD
     "python_full_version >= '3.14' and sys_platform != 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten'",
     "python_full_version < '3.12'",
+=======
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten'",
+    "(python_full_version < '3.13' and sys_platform != 'emscripten') or (python_full_version < '3.12' and sys_platform == 'emscripten')",
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 ]
 
 [[package]]
@@ -288,6 +296,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "cloudpickle"
 version = "3.1.3"
 source = { registry = "https://pypi.org/simple" }
@@ -297,6 +306,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -306,6 +317,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "cuda-bindings"
 version = "13.5.0"
 source = { registry = "https://pypi.org/simple" }
@@ -384,13 +396,18 @@ nvtx = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "customer-service-agent"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "asyncpg" },
     { name = "fastapi", extra = ["standard"] },
+<<<<<<< HEAD
     { name = "langchain" },
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
     { name = "langchain-core" },
     { name = "langchain-openai" },
     { name = "langgraph" },
@@ -399,23 +416,32 @@ dependencies = [
     { name = "pgvector" },
     { name = "pydantic-settings" },
     { name = "python-dotenv" },
+<<<<<<< HEAD
     { name = "sentence-transformers" },
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "tenacity" },
     { name = "uvicorn" },
 ]
 
+<<<<<<< HEAD
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
 ]
 
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 [package.metadata]
 requires-dist = [
     { name = "asyncpg", specifier = ">=0.32.0" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.163.1" },
+<<<<<<< HEAD
     { name = "langchain", specifier = ">=1.0.0,<2.0.0" },
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
     { name = "langchain-core", specifier = ">=1.8.1" },
     { name = "langchain-openai", specifier = ">=1.8.0" },
     { name = "langgraph", specifier = ">=1.2.22" },
@@ -424,18 +450,24 @@ requires-dist = [
     { name = "pgvector", specifier = ">=0.5.1" },
     { name = "pydantic-settings", specifier = ">=2.16.3" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
+<<<<<<< HEAD
     { name = "sentence-transformers", specifier = ">=3.0.0" },
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.1.9" },
     { name = "tenacity", specifier = ">=9.2.1" },
     { name = "uvicorn", specifier = ">=0.54.0" },
 ]
 
+<<<<<<< HEAD
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=8.0.0" },
     { name = "pytest-asyncio", specifier = ">=0.24.0" },
 ]
 
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 [[package]]
 name = "detect-installer"
 version = "0.2.1"
@@ -685,6 +717,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "filelock"
 version = "4.3.2"
 source = { registry = "https://pypi.org/simple" }
@@ -703,6 +736,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "googleapis-common-protos"
 version = "1.76.0"
 source = { registry = "https://pypi.org/simple" }
@@ -801,6 +836,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "hf-xet"
 version = "1.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -825,6 +861,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "httpcore"
 version = "1.0.9"
 source = { registry = "https://pypi.org/simple" }
@@ -991,6 +1029,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "huggingface-hub"
 version = "2.5.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1011,6 +1050,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "idna"
 version = "3.20"
 source = { registry = "https://pypi.org/simple" }
@@ -1020,6 +1061,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "iniconfig"
 version = "2.3.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1029,6 +1071,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "jinja2"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1153,6 +1197,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "joblib"
 version = "1.6.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1165,6 +1210,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "jsonpatch"
 version = "1.47"
 source = { registry = "https://pypi.org/simple" }
@@ -1186,6 +1233,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "langchain"
 version = "1.5.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1200,6 +1248,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "langchain-core"
 version = "1.8.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1482,6 +1532,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "mpmath"
 version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1847,6 +1898,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "openai"
 version = "3.52.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2108,6 +2161,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "pluggy"
 version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2117,6 +2171,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "protobuf"
 version = "7.36.2"
 source = { registry = "https://pypi.org/simple" }
@@ -2325,6 +2381,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2354,6 +2411,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "python-dotenv"
 version = "1.2.4"
 source = { registry = "https://pypi.org/simple" }
@@ -2735,6 +2794,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "safetensors"
 version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2993,6 +3053,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "sentry-sdk"
 version = "2.75.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3006,6 +3068,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "setuptools"
 version = "84.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -3015,6 +3078,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "shellingham"
 version = "1.5.4"
 source = { registry = "https://pypi.org/simple" }
@@ -3133,6 +3198,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "sympy"
 version = "1.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3145,6 +3211,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "tenacity"
 version = "9.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -3154,6 +3222,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "threadpoolctl"
 version = "3.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3163,6 +3232,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "tiktoken"
 version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3224,6 +3295,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "tokenizers"
 version = "0.23.3"
 source = { registry = "https://pypi.org/simple" }
@@ -3358,6 +3430,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 name = "truststore"
 version = "0.10.5"
 source = { registry = "https://pypi.org/simple" }

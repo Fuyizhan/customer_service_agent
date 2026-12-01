@@ -1,6 +1,10 @@
 # 🛎️ 电商智能客服 Agent
 
+<<<<<<< HEAD
 基于 **LangGraph 多智能体状态机** 的电商客服系统：意图识别 → 工具调用 / RAG 知识库 / 工单转人工 → 统一话术汇总，支持**复合意图逐项处理**、**向量+全文混合检索/RRF/Cross-Encoder 精排**、**Agentic 多轮检索**和**全链路 SSE 流式输出**。
+=======
+基于 **LangGraph 多智能体状态机** 的电商客服系统：意图识别 → 工具调用 / RAG 知识库 / 工单转人工 → 统一话术汇总，支持**复合意图逐项处理**、**真实向量检索**、**全链路 SSE 流式输出**。
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 
 ## 💡 解决什么问题
 
@@ -49,9 +53,15 @@
 | 层 | 选型 |
 |----|------|
 | 后端框架 | FastAPI + Pydantic v2 |
+<<<<<<< HEAD
 | Agent 编排 | LangChain 1.x `create_agent` + LangGraph（条件边 + 循环 + Checkpointer） |
 | LLM | DeepSeek（OpenAI 兼容协议），`tenacity` 指数退避重试 |
 | 检索 | pgvector 向量召回 + PostgreSQL FTS + RRF + `BAAI/bge-reranker-base` Cross-Encoder |
+=======
+| Agent 编排 | LangGraph（StateGraph + 条件边 + 循环 + Checkpointer） |
+| LLM | DeepSeek（OpenAI 兼容协议），`tenacity` 指数退避重试 |
+| Embedding | 阿里云百炼 `text-embedding-v3`（1024 维） |
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 | 数据库 | PostgreSQL 16 + pgvector，SQLAlchemy 2.0 Async |
 | 前端 | Next.js 16（App Router + TS）+ Tailwind CSS |
 | 依赖管理 | uv（`pyproject.toml` + `uv.lock`） |
@@ -68,6 +78,7 @@
 - 上下文天然收敛（上一轮的工具结果留在 state 里，下一轮可复用）
 - 熔断可控（一个 `loop_count` 就能兜住所有死循环场景）
 
+<<<<<<< HEAD
 ### 2. Agentic 混合 RAG
 
 - pgvector 余弦距离召回 Top 10，PostgreSQL `simple` 全文检索召回 Top 10
@@ -77,6 +88,27 @@
 - Embedding、召回或精排异常时自动降级；知识库最终未命中时生成人工工单，禁止模型编造
 
 ### 3. Router / 工单结构化输出防护
+=======
+### 2. 真实 RAG + 相关性阈值兜底
+
+```python
+# rag_service.py 核心逻辑
+stmt = (
+    select(
+        KnowledgeDoc.content,
+        KnowledgeDoc.embedding.cosine_distance(query_vector).label("distance"),
+    )
+    .order_by("distance")
+    .limit(limit)
+)
+rows = result.all()
+filtered = [row.content for row in rows if row.distance < threshold]  # 默认 0.5
+```
+
+**没有阈值的 RAG 等于没有 RAG。** 检索结果全部超过阈值时直接丢弃，`KnowledgeAgent` 返回"未查询到相关政策，建议转人工"，从架构上杜绝"问天气也能查到售后政策"。
+
+### 3. 三层结构化输出防护
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 
 | 层 | 手段 |
 |----|------|
@@ -84,7 +116,11 @@
 | 校验侧 | Pydantic Schema 强类型校验（`Literal` 限定枚举值） |
 | 容错侧 | `tenacity` 指数退避重试 3 次；工单生成失败走固定模板兜底 |
 
+<<<<<<< HEAD
 Router 和 Escalation 通过 Pydantic 契约、JSON mode 和重试保证结构化输出；Knowledge 与 Tool 由 `create_agent` 原生工具循环执行，最终文本再交给 Summary 统一汇总。
+=======
+所有中间节点（Router / Knowledge / Escalation）全部走这套链路，告别 `json.loads` 裸解析。
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 
 ### 4. 精确的全链路流式
 
@@ -120,8 +156,13 @@ customer_service_agent/
 │   │   ├── knowledge_agent.py       # RAG 知识库问答
 │   │   ├── escalation_agent.py      # 投诉工单生成
 │   │   ├── summary_agent.py         # 最终话术汇总（流式输出）
+<<<<<<< HEAD
 │   │   ├── tools.py                 # 订单/物流/知识库 Function Calling 工具
 │   │   ├── rag_service.py           # 混合召回 + RRF + Cross-Encoder 精排
+=======
+│   │   ├── tools.py                 # @tool 装饰的 Function Calling 工具
+│   │   ├── rag_service.py           # pgvector 向量检索（带阈值）
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 │   │   ├── llm_utils.py             # LLM 封装 + 重试 + 结构化调用
 │   │   └── schemas.py               # LLM 输出契约（Pydantic）
 │   ├── pipeline/
@@ -159,7 +200,11 @@ cp .env.example .env   # 填入 LLM_API_KEY 和 EMBEDDING_API_KEY
 docker compose up -d --build
 
 # 首次启动后，导入知识库真实向量
+<<<<<<< HEAD
 docker compose exec backend python -m customer_service_agent.db.ingest_knowledge
+=======
+docker compose exec backend python -m src.customer_service_agent.db.ingest_knowledge
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 ```
 
 - 前端：<http://localhost:3000>
@@ -200,12 +245,15 @@ LLM_MODEL=deepseek-chat
 EMBEDDING_API_KEY=sk-xxx
 EMBEDDING_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 EMBEDDING_MODEL=text-embedding-v3
+<<<<<<< HEAD
 
 # Cross-Encoder（首次运行联网下载并缓存）
 RERANKER_MODEL_NAME=BAAI/bge-reranker-base
 RERANKER_SCORE_THRESHOLD=0.3
 RERANKER_DEVICE=cpu
 RERANKER_BATCH_SIZE=8
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 ```
 
 > ⚠️ DeepSeek 官方不提供 Embedding 模型，需单独接入百炼 / 硅基流动等兼容 OpenAI 协议的服务。`KnowledgeDoc.embedding` 的维度（当前 `Vector(1024)`）必须与所选 Embedding 模型输出维度一致。

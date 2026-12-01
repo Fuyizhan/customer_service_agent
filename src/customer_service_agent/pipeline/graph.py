@@ -51,7 +51,11 @@ def build_graph():
             "tool": "tool",
             "knowledge": "knowledge",
             "escalation": "escalation",
+<<<<<<< HEAD
             "summary": "summary"
+=======
+             "summary": "summary"
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
         }
     )
 
