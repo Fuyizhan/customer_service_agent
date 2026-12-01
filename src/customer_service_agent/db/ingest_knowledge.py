@@ -97,7 +97,6 @@ async def ingest_knowledge():
 
 async def main():
     from .session import init_db_engine, create_tables_and_extension
-
     init_db_engine(settings.DATABASE_URL)
     await create_tables_and_extension()
     await ingest_knowledge()

@@ -9,4 +9,8 @@ wheels/
 # Virtual environments
 .venv
 .env
+<<<<<<< HEAD
 test
+=======
+test
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9

@@ -9,7 +9,10 @@ requires-python = ">=3.11"
 dependencies = [
     "asyncpg>=0.32.0",
     "fastapi[standard]>=0.163.1",
+<<<<<<< HEAD
     "langchain>=1.0.0,<2.0.0",
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
     "langchain-core>=1.8.1",
     "langchain-openai>=1.8.0",
     "langgraph>=1.2.22",
@@ -18,26 +21,35 @@ dependencies = [
     "pgvector>=0.5.1",
     "pydantic-settings>=2.16.3",
     "python-dotenv>=1.2.4",
+<<<<<<< HEAD
     "sentence-transformers>=3.0.0",
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
     "sqlalchemy[asyncio]>=2.1.9",
     "tenacity>=9.2.1",
     "uvicorn>=0.54.0",
 ]
 
+<<<<<<< HEAD
 [dependency-groups]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",
 ]
 
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
 [project.scripts]
 customer-service-agent = "customer_service_agent:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
+<<<<<<< HEAD
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+=======
+>>>>>>> 3a3eb50a4d2bb3ca76974e09ec5dacb7750b0ea9
